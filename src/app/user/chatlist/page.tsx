@@ -2,6 +2,6 @@
 
 export default function ChatList() {
     return(
-        <div className="">halo</div>
+        <div className="">halo user</div>
     )
 }
