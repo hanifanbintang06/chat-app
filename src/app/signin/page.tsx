@@ -34,6 +34,7 @@ export default function Login() {
         setTimeout(() => {
           router.push(`/user/chatlist`)
         }, 2000)
+        router.refresh()
       } else {
         setStatus('error')
         setMessage(result.message)
