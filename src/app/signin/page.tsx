@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import InputText from "../components/inputText/page";
 
 export default function Login() {
   const router = useRouter()
@@ -45,27 +46,36 @@ export default function Login() {
     }
   }
   return (
-    <div className="w-full h-screen flex justify-center items-center">
-      <form onSubmit={handleSubmit} className="w-96 rounded-xl border border-gray-600 flex flex-col py-10  items-center gap-8">
-        <h1 className="text-xl font-semibold">Masuk ke Akun!</h1>
-        <div className="flex flex-col gap-6">
-          <input onChange={(e) => setEmail(e.target.value)} type="text" placeholder="Masukan email..." className="border border-gray-400 w-64 px-4 py-2 rounded-md" />
-          <input onChange={(e) => setPassword(e.target.value)} type="text" placeholder="Masukan sandi..." className="border border-gray-400 w-64 px-4 py-2 rounded-md" />
-        </div>
-        <div className="flex flex-col gap-4 items-center">
-          <button type="submit" disabled={status == 'loading'} className="w-64 py-2 bg-black text-white rounded-md">
-            {status == 'loading' ? 'Masuk...' : 'Masuk'}
-          </button>
-          <Link href={`/signup`} className="w-fit hover:underline">Buat akun</Link>
-            {message && (
-            <p className={`text-xs mt-2 font-medium ${
-              status === 'success' ? 'text-green-600' : 'text-red-500'
-              }`}>
-              {message.toUpperCase()}
-            </p>
-          )}
-        </div>
-      </form>
+    <div className="w-full h-screen flex flex-row">
+      <div className="w-1/3 h-full bg-gray-400"></div>
+      <div className="w-full h-full flex justify-center items-center">
+        <form onSubmit={handleSubmit} className="w-96 flex flex-col py-10  items-center gap-8">
+          <div className="w-full flex flex-col gap-3 items-center">
+            <h1 className="text-3xl font-semibold">Selamat datang kembali!</h1>
+            <p className="text-center text-gray-400 text-md">Masuk ke dunia perkembangan obrolan digital antar individu.</p>
+          </div>
+          <div className="w-full flex flex-col gap-3">
+            <InputText onChange={setEmail} type="text" placeholder="Masukan email..."/>
+            <InputText onChange={setPassword} type="text" placeholder="Masukan sandi..."/>
+          </div>
+          <div className="w-full flex flex-col gap-3 items-center">
+            <button type="submit" disabled={status == 'loading'} className="w-full cursor-pointer py-3 bg-black text-white rounded-full">
+              {status == 'loading' ? 'Masuk...' : 'Masuk'}
+            </button>
+            <span className="flex flex-row gap-1 text-center text-gray-400">
+              <p>Belum memiliki akun?</p>
+              <Link href={`/signup`} className=" text-black w-fit hover:underline">Buat akun</Link>
+            </span>
+              {message && (
+              <p className={`text-xs mt-2 font-medium ${
+                status === 'success' ? 'text-green-600' : 'text-red-500'
+                }`}>
+                {message.toUpperCase()}
+              </p>
+            )}
+          </div>
+        </form>
+      </div>
     </div>
   );
 }
