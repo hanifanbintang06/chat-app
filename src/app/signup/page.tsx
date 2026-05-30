@@ -31,7 +31,7 @@ export default function SignUp() {
                 setEmail('')
                 setTimeout(() => {
                     router.push(`/signup/verify`)
-                }, 2000)
+                }, 1000)
             } else {
                 setStatus('error')
                 setMessage(result.message)

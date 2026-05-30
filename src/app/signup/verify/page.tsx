@@ -31,7 +31,7 @@ export default function Verify() {
                 setToken('')
                 setTimeout(() => {
                     router.push(`/signup/createpassword`)
-                }, 2000)
+                }, 1000)
             } else {
                 setStatus('error')
                 setMessage(result.message)

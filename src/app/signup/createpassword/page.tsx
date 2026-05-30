@@ -42,7 +42,7 @@ export default function CreatePassword() {
           sessionStorage.clear()
           setTimeout(() => {
             router.push(`/signin`)
-          }, 2000)
+          }, 1000)
         } else {
           setStatus('error')
           setMessage(result.message)
